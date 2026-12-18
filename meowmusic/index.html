@@ -1,42 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--
+  FILE:     meowmusic/index.html
+  GOES IN:  the meowmusic folder
+  WHAT:     the MeowMusic landing page, shown at kitkat-gh.github.io/meowmusic/
+-->
+<html lang="en" class="theme-meow">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MeowMusic</title>
 <meta name="description" content="MeowMusic is a Discord bot. Find its terms of service and privacy policy here.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#351617">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2363ff8d' d='M4 3 L11.5 9.2 Q16 8.2 20.5 9.2 L28 3 L28.6 15.5 Q28.6 27.5 16 27.5 Q3.4 27.5 3.4 15.5 Z'/%3E%3Ccircle cx='11.5' cy='17' r='1.9' fill='%230b1411'/%3E%3Ccircle cx='20.5' cy='17' r='1.9' fill='%230b1411'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<nav class="nav"><div class="nav-inner">
-  <a class="brand" href="/"><span class="logo">k</span>kitkat</a>
+<header class="nav-wrap">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">
+    <svg class="cat" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M4 3 L11.5 9.2 Q16 8.2 20.5 9.2 L28 3 L28.6 15.5 Q28.6 27.5 16 27.5 Q3.4 27.5 3.4 15.5 Z"/><circle cx="11.5" cy="17" r="1.9" fill="var(--bg)"/><circle cx="20.5" cy="17" r="1.9" fill="var(--bg)"/></svg>
+    kitkat
+  </a>
   <a class="link" href="/#projects">Projects</a>
-  <a class="link" href="/meowmusic/">MeowMusic</a>
-  <a class="btn" href="https://github.com/kitkat-gh">GitHub</a>
-</div></nav>
+  <div class="dropdown">
+    <button type="button" aria-expanded="false" aria-controls="meow-menu">
+      MeowMusic
+      <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="menu" id="meow-menu">
+      <ul>
+        <li><a href="/meowmusic/" aria-current="page">Overview</a></li>
+        <li><a href="/meowmusic/terms/">Terms of Service</a></li>
+        <li><a href="/meowmusic/privacypolicy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
 <main class="wrap">
-  <section class="section">
-    <p class="eyebrow">discord bot</p>
+  <section class="hero">
     <h1>MeowMusic</h1>
     <p class="lede">A Discord bot that plays music in your voice channels.</p>
-    <div class="grid">
-      <a class="card" href="/meowmusic/terms/">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
-        <h3>Terms of Service</h3>
-        <p>The rules for using the bot in your server.</p>
-      </a>
-      <a class="card" href="/meowmusic/privacypolicy/">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <h3>Privacy Policy</h3>
-        <p>What information the bot handles and why.</p>
-      </a>
-    </div>
-    <p style="margin-top:2.5rem;color:var(--muted)">Questions or problems? Contact kitkat on Discord: <strong style="color:var(--ink)">YOUR_DISCORD_USERNAME</strong>.</p>
   </section>
+  <div class="bento">
+    <a class="card half" href="/meowmusic/terms/">
+      <h3>Terms of Service</h3>
+      <p>The rules for using the bot in your server.</p>
+    </a>
+    <a class="card half" href="/meowmusic/privacypolicy/">
+      <h3>Privacy Policy</h3>
+      <p>What information the bot handles, and why.</p>
+    </a>
+  </div>
+  <p class="contact">Questions or problems? Contact kitkat on Discord: <strong>YOUR_DISCORD_USERNAME</strong>.</p>
 </main>
 <footer>&copy; 2026 kitkat</footer>
+<script src="/script.js"></script>
 </body>
 </html>
