@@ -3,7 +3,7 @@
   GOES IN:  the repo root (next to index.html)
   WHAT:     the stylesheet shared by every page: colors, fonts, nav, cards.
   THEMES:   the colors at the top are the default (home page). A page that has
-            <html class="theme-meow"> uses the maroon MeowMusic colors instead.
+            <html class="theme-meow"> uses the maroon Meow Music colors instead.
             Navigating between the two fades the background (see the bottom).
 */
 /* ---------- default theme (home page and any uncategorized page) ---------- */
@@ -13,10 +13,12 @@
   --accent:#63ff8d; --accent-glow:rgba(99,255,141,.17); --accent-line:rgba(99,255,141,.4);
   color-scheme:dark;
 }
-/* ---------- MeowMusic theme: put class="theme-meow" on <html> ---------- */
+/* ---------- Meow Music theme: put class="theme-meow" on <html> ---------- */
 :root.theme-meow{
   --bg:#351617; --surface:#421c1e; --surface-2:#51262a; --line:#6a3437;
   --ink:#fdf0f0; --body:#efd9d9; --muted:#cfaaab; --nav-bg:rgba(66,28,30,.85);
+  /* colors taken from the Meow Music logo: gold music note + coral outline */
+  --accent:#eaa722; --accent-glow:rgba(207,111,112,.24); --accent-line:rgba(207,111,112,.55);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth; scroll-padding-top:6rem; background:var(--bg)}
@@ -25,7 +27,7 @@ body{
   font:17px/1.7 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   -webkit-font-smoothing:antialiased;
 }
-::selection{background:var(--accent); color:#06130c}
+::selection{background:var(--accent); color:#1a0a0a}
 h1,h2,h3{font-family:"Bricolage Grotesque","Figtree",system-ui,sans-serif; letter-spacing:-.03em; line-height:1.05}
 a{color:var(--accent); text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:10px}
@@ -42,7 +44,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-of
   display:flex; align-items:center; gap:.55rem; margin-right:auto; color:var(--ink);
   font:800 1.2rem "Bricolage Grotesque",sans-serif; letter-spacing:-.03em; text-decoration:none;
 }
-.cat{width:1.65rem; height:1.65rem; color:var(--accent)}
+.avatar{width:1.9rem; height:1.9rem; border-radius:50%; object-fit:cover; border:1px solid var(--line)}
 .nav .link,.dropdown>button{
   display:inline-flex; align-items:center; gap:.4rem; padding:.5rem .95rem; border:0; border-radius:999px;
   background:none; color:var(--muted); font:500 .95rem "Figtree",sans-serif; text-decoration:none; cursor:pointer;
@@ -71,6 +73,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-of
 .wrap{max-width:62rem; margin:0 auto; padding:0 1.5rem}
 .hero{padding:6rem 0 3rem}
 h1{font-weight:800; font-size:clamp(3rem,9.5vw,6.5rem); line-height:.95; letter-spacing:-.045em; margin:0 0 1.5rem}
+h1 .wordmark{display:block; height:clamp(4.5rem,13vw,7.5rem); width:auto; max-width:100%}
 .lede{font-size:1.25rem; color:var(--muted); max-width:34rem; margin:0}
 .section-title{font-weight:800; font-size:clamp(1.6rem,4vw,2.2rem); margin:3rem 0 0}
 .contact{margin-top:2.5rem; color:var(--muted)}
@@ -98,7 +101,7 @@ h1{font-weight:800; font-size:clamp(3rem,9.5vw,6.5rem); line-height:.95; letter-
 .card.small{grid-column:span 2}
 .card.half{grid-column:span 3}
 
-/* equalizer on the MeowMusic card: still until you hover it */
+/* equalizer on the Meow Music card: still until you hover it */
 .eq{margin-top:auto; padding-top:2rem; height:7rem; display:flex; align-items:flex-end; gap:.45rem}
 .eq span{
   flex:1; max-width:1.1rem; background:var(--accent); border-radius:.35rem .35rem .15rem .15rem; opacity:.85;
