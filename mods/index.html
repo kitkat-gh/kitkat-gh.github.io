@@ -3,7 +3,7 @@
   FILE:     mods/index.html
   GOES IN:  the mods folder
   WHAT:     the Modding page, shown at kitkat-gh.github.io/mods/
-  NOTE:     to add another game, copy the <li> block in the games list.
+  NOTE:     to add another game, copy the <li> block in the games list. Cover art goes in assets/gamemodCA/<gamename>.png.
 -->
 <html lang="en">
 <head>
@@ -27,18 +27,7 @@
     <span class="brand-name">kitkat</span>
   </a>
   <a class="link" href="/">Home</a>
-  <div class="dropdown active">
-    <button type="button" aria-expanded="false" aria-controls="mods-menu">
-      Mods
-      <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <div class="menu" id="mods-menu">
-      <ul>
-        <li><a href="/mods/" aria-current="page">Overview</a></li>
-        <li><a href="/mods/minecraft/">Minecraft</a></li>
-      </ul>
-    </div>
-  </div>
+  <a class="link active" href="/mods/" aria-current="page">Mods</a>
   <div class="dropdown">
     <button type="button" aria-expanded="false" aria-controls="meow-menu">
       Meow Music
@@ -64,12 +53,12 @@
 
   <section aria-labelledby="games-title">
     <h2 id="games-title" class="sr-only">Games</h2>
-    <!-- One <li> per game. To use real cover art, replace the <div class="art"> with:
-         <img class="art" src="/assets/games/minecraft.png" alt="">  (portrait image, about 2:3) -->
+    <!-- One <li> per game. To add a game: copy the whole <li>, change the link, the title,
+         and the image name. Cover art goes in assets/gamemodCA/ as <gamename>.png (1080x1620). -->
     <ul class="games">
       <li>
         <a class="card game" href="/mods/minecraft/">
-          <div class="art" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 92,30 50,54 8,30" fill="var(--accent)"/><polygon points="8,30 50,54 50,96 8,72" fill="var(--accent)" fill-opacity=".5"/><polygon points="50,54 92,30 92,72 50,96" fill="var(--accent)" fill-opacity=".75"/></svg></div>
+          <img class="art" src="/assets/gamemodCA/minecraft.png" alt="" width="1080" height="1620">
           <h3>Minecraft</h3>
         </a>
       </li>
