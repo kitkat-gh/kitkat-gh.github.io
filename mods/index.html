@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+  FILE:     mods/index.html
+  GOES IN:  the mods folder
+  WHAT:     the Modding page, shown at kitkat-gh.github.io/mods/
+  NOTE:     to add another game, copy the <li> block in the games list.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overview | Mods</title>
+<meta name="description" content="Mods made by kitkat, grouped by game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1411">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/png" href="/assets/favicon.png?v=2" sizes="248x248">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="nav-wrap">
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/" aria-label="kitkat, home">
+    <img class="avatar" src="/assets/profile.png" alt="" width="30" height="30">
+    <span class="brand-name">kitkat</span>
+  </a>
+  <a class="link" href="/">Home</a>
+  <div class="dropdown active">
+    <button type="button" aria-expanded="false" aria-controls="mods-menu">
+      Mods
+      <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="menu" id="mods-menu">
+      <ul>
+        <li><a href="/mods/" aria-current="page">Overview</a></li>
+        <li><a href="/mods/minecraft/">Minecraft</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="dropdown">
+    <button type="button" aria-expanded="false" aria-controls="meow-menu">
+      Meow Music
+      <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="menu" id="meow-menu">
+      <ul>
+        <li><a href="/meowmusic/">Overview</a></li>
+        <li><a href="/meowmusic/terms/">Terms of Service</a></li>
+        <li><a href="/meowmusic/privacypolicy/">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Modding</h1>
+    <p class="lede">I make mods for games. Pick a game below to see what I've built for it.</p>
+  </section>
+
+  <hr class="divider">
+
+  <section aria-labelledby="games-title">
+    <h2 id="games-title" class="sr-only">Games</h2>
+    <!-- One <li> per game. To use real cover art, replace the <div class="art"> with:
+         <img class="art" src="/assets/games/minecraft.png" alt="">  (portrait image, about 2:3) -->
+    <ul class="games">
+      <li>
+        <a class="card game" href="/mods/minecraft/">
+          <div class="art" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 92,30 50,54 8,30" fill="var(--accent)"/><polygon points="8,30 50,54 50,96 8,72" fill="var(--accent)" fill-opacity=".5"/><polygon points="50,54 92,30 92,72 50,96" fill="var(--accent)" fill-opacity=".75"/></svg></div>
+          <h3>Minecraft</h3>
+        </a>
+      </li>
+    </ul>
+  </section>
+</main>
+<footer>&copy; 2026 kitkat</footer>
+<script src="/script.js"></script>
+</body>
+</html>
