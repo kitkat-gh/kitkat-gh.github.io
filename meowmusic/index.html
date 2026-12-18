@@ -6,22 +6,36 @@
 <title>MeowMusic</title>
 <meta name="description" content="MeowMusic is a Discord bot. Find its terms of service and privacy policy here.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="site">
-  <a class="brand" href="/">kitkat</a>
-  <a href="/meowmusic/">MeowMusic</a>
-</header>
-<main>
-  <h1>MeowMusic</h1>
-  <p class="lede">A Discord bot that plays music in your voice channels.</p>
-  <ul class="links">
-    <li><a href="/meowmusic/terms/">Terms of Service</a></li>
-    <li><a href="/meowmusic/privacypolicy/">Privacy Policy</a></li>
-  </ul>
-  <p>Questions or problems? Contact kitkat on Discord: <strong>YOUR_DISCORD_USERNAME</strong>.</p>
+<nav class="nav"><div class="nav-inner">
+  <a class="brand" href="/"><span class="logo">k</span>kitkat</a>
+  <a class="link" href="/#projects">Projects</a>
+  <a class="link" href="/meowmusic/">MeowMusic</a>
+  <a class="btn" href="https://github.com/kitkat-gh">GitHub</a>
+</div></nav>
+<main class="wrap">
+  <section class="section">
+    <p class="eyebrow">discord bot</p>
+    <h1>MeowMusic</h1>
+    <p class="lede">A Discord bot that plays music in your voice channels.</p>
+    <div class="grid">
+      <a class="card" href="/meowmusic/terms/">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>Terms of Service</h3>
+        <p>The rules for using the bot in your server.</p>
+      </a>
+      <a class="card" href="/meowmusic/privacypolicy/">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Privacy Policy</h3>
+        <p>What information the bot handles and why.</p>
+      </a>
+    </div>
+    <p style="margin-top:2.5rem;color:var(--muted)">Questions or problems? Contact kitkat on Discord: <strong style="color:var(--ink)">YOUR_DISCORD_USERNAME</strong>.</p>
+  </section>
 </main>
 <footer>&copy; 2026 kitkat</footer>
 </body>

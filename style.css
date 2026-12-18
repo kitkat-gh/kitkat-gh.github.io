@@ -1,35 +1,72 @@
 :root{
-  --bg:#fff8fb; --surface:#ffffff; --ink:#2a1b3d; --muted:#6b5b7d;
-  --accent:#d6336c; --accent-soft:#ffe3ee; --line:#efd9e3;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#1c1328; --surface:#271a38; --ink:#f6eefc; --muted:#b9a8cc;
-         --accent:#ff7aa8; --accent-soft:#3a2150; --line:#3d2a52; }
+  --bg:#0f0d12; --surface:#17141c; --line:#2a2433; --ink:#f4eef8; --muted:#9a8fa8;
+  --accent:#ff6b9d; --accent-soft:rgba(255,107,157,.12); --accent-line:rgba(255,107,157,.35);
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:1rem}
+html{scroll-behavior:smooth; scroll-padding-top:5rem}
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font:17px/1.7 "Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+  font:17px/1.7 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
-main,header.site,footer{max-width:42rem; margin:0 auto; padding:0 1.25rem}
-header.site{padding-top:1.5rem; display:flex; gap:1.25rem; flex-wrap:wrap; align-items:center}
-header.site a.brand{font-weight:800; font-size:1.1rem; color:var(--ink); text-decoration:none; margin-right:auto}
-header.site a{color:var(--muted); text-decoration:none}
-header.site a:hover{color:var(--accent)}
+h1,h2,h3,.brand{font-family:"Space Grotesk","Inter",system-ui,sans-serif; letter-spacing:-.02em}
 a{color:var(--accent); text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:4px}
-h1{font-size:clamp(2.2rem,7vw,3.4rem); line-height:1.1; margin:3rem 0 .5rem; letter-spacing:-.02em}
-h2{font-size:1.35rem; margin:2.2rem 0 .4rem}
-p,li{max-width:62ch}
-.lede{font-size:1.2rem; color:var(--muted); margin-top:0}
-.updated{color:var(--muted); font-size:.95rem}
-.links{display:flex; flex-wrap:wrap; gap:.75rem; padding:0; list-style:none; margin:1.5rem 0}
-.links a{
-  display:inline-block; padding:.55rem 1.1rem; border-radius:999px;
-  background:var(--accent-soft); color:var(--ink); text-decoration:none; font-weight:700;
-  border:1px solid var(--line);
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:8px}
+
+/* nav */
+.nav{
+  position:sticky; top:0; z-index:10; background:rgba(15,13,18,.85);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
 }
-.links a:hover{border-color:var(--accent)}
-.note{background:var(--accent-soft); border-left:4px solid var(--accent); padding:.8rem 1rem; border-radius:6px}
-footer{padding-top:3rem; padding-bottom:3rem; color:var(--muted); font-size:.9rem}
+.nav-inner{max-width:72rem; margin:0 auto; padding:.9rem 1.5rem; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:.7rem; font-weight:700; font-size:1.2rem; color:var(--ink); text-decoration:none; margin-right:auto}
+.logo{
+  width:2.2rem; height:2.2rem; border-radius:.65rem; display:grid; place-items:center;
+  background:var(--accent-soft); border:1px solid var(--accent-line); color:var(--accent); font-weight:700;
+}
+.nav a.link{color:var(--muted); text-decoration:none; font-size:.95rem}
+.nav a.link:hover{color:var(--ink)}
+.btn{
+  display:inline-block; background:var(--accent); color:#1a0a12; font-weight:700; text-decoration:none;
+  padding:.55rem 1.2rem; border-radius:999px; font-size:.95rem; transition:transform .15s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+
+/* layout */
+.wrap{max-width:72rem; margin:0 auto; padding:0 1.5rem}
+.section{padding:4.5rem 0 1rem}
+.eyebrow{font:500 .8rem/1 "JetBrains Mono",ui-monospace,monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin:0 0 1rem}
+h1{font-size:clamp(2.4rem,6vw,4rem); line-height:1.05; margin:0 0 1rem}
+h2{font-size:1.4rem; margin:2.4rem 0 .4rem}
+.lede{font-size:1.2rem; color:var(--muted); max-width:42rem; margin:0}
+
+/* cards */
+.grid{display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); margin-top:2.5rem}
+.card{
+  display:block; padding:2rem; border-radius:1.4rem; background:var(--surface);
+  border:1px solid var(--line); color:inherit; text-decoration:none;
+  transition:border-color .2s ease, background .2s ease;
+}
+a.card:hover,a.card:focus-visible{
+  border-color:var(--accent-line);
+  background:radial-gradient(circle at 50% 25%, rgba(255,107,157,.14), transparent 70%), var(--surface);
+}
+.icon{
+  width:3.4rem; height:3.4rem; border-radius:.9rem; display:grid; place-items:center; margin-bottom:1.4rem;
+  background:var(--accent-soft); border:1px solid var(--accent-line); color:var(--accent);
+}
+.icon svg{width:1.5rem; height:1.5rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.card h3{font-size:1.25rem; margin:0 0 .4rem}
+.card p{margin:0; color:var(--muted); font-size:1rem; line-height:1.65}
+
+/* policy pages */
+.doc{max-width:44rem; margin:0 auto; padding:4rem 1.5rem 2rem}
+.doc h1{font-size:clamp(2rem,5vw,3rem)}
+.doc p,.doc li{color:#d9cfe3; max-width:65ch}
+.doc li{margin:.3rem 0}
+.updated{color:var(--muted); font:400 .9rem "JetBrains Mono",ui-monospace,monospace}
+
+footer{max-width:72rem; margin:5rem auto 0; padding:2rem 1.5rem 3rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important}}
