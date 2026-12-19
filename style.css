@@ -37,7 +37,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-of
 /* ---------- floating pill nav ---------- */
 .nav-wrap{position:sticky; top:.9rem; z-index:20; padding:0 1rem; margin-top:.9rem}
 .nav{
-  position:relative; position:relative; position:relative; position:relative; position:relative; max-width:46rem; margin:0 auto; display:flex; align-items:center; gap:.25rem;
+  position:relative; position:relative; position:relative; position:relative; position:relative; position:relative; max-width:46rem; margin:0 auto; display:flex; align-items:center; gap:.25rem;
   padding:.4rem .5rem; justify-content:center; width:max-content; max-width:100%; background:var(--nav-bg);
   backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
   border:1px solid var(--line); border-radius:999px;
@@ -83,7 +83,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-of
 .wrap{max-width:62rem; margin:0 auto; padding:0 1.5rem}
 .hero{padding:6rem 0 3rem; text-align:center}
 h1{font-weight:800; font-size:clamp(3rem,9.5vw,6.5rem); line-height:.95; letter-spacing:-.045em; margin:0 0 1.5rem}
-h1 .wordmark{display:block; height:clamp(4.5rem,13vw,7.5rem); width:auto; max-width:100%; margin:0 auto}
+h1 .wordmark{display:block; height:calc(clamp(3rem,9.5vw,6.5rem) * .95); width:auto; max-width:100%; margin:0 auto}
 .lede{font-size:1.25rem; color:var(--muted); max-width:34rem; margin:0 auto}
 .section-title{font-weight:800; font-size:clamp(1.6rem,4vw,2.2rem); margin:3rem 0 0; text-align:center}
 .divider{border:0; border-top:1px solid var(--line); margin:1rem 0 3rem}
@@ -145,19 +145,18 @@ h1 .wordmark{display:block; height:clamp(4.5rem,13vw,7.5rem); width:auto; max-wi
 .card.game:hover img.art,.card.game:focus-visible img.art{transform:scale(1.04)}
 .card.game img.art{transition:transform .35s ease}
 .card.game:hover img.art,.card.game:focus-visible img.art{transform:scale(1.04)}
+.card.game img.art{transition:transform .35s ease}
+.card.game:hover img.art,.card.game:focus-visible img.art{transform:scale(1.04)}
 .card.game h3{
   position:absolute; left:0; right:0; bottom:0; margin:0; padding:2rem 1rem .9rem; font-size:1.15rem;
   background:linear-gradient(transparent,rgba(0,0,0,.7));
 }
 
 /* ---------- policy pages ---------- */
-.doc{max-width:44rem; margin:0 auto; padding:5rem 1.5rem 1rem}
-.doc h1{font-size:clamp(2.4rem,7vw,4rem); margin-bottom:.75rem}
+.doc{max-width:41rem; margin:0 auto; padding:0 0 1rem}
 .doc h2{font-weight:800; font-size:1.5rem; margin:2.6rem 0 .5rem}
 .doc p,.doc li{color:var(--body); max-width:65ch}
 .doc li{margin:.35rem 0}
-.doc h1,.doc .updated{text-align:center; max-width:none}
-.updated{color:var(--muted); font-size:.95rem}
 
 footer{width:min(59rem, calc(100% - 3rem)); margin:5rem auto 0; padding:2rem 0 3rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; text-align:center}
 
@@ -176,6 +175,7 @@ footer{width:min(59rem, calc(100% - 3rem)); margin:5rem auto 0; padding:2rem 0 3
 @view-transition{navigation:auto}
 .nav-wrap{view-transition-name:site-nav}   /* keeps the top bar steady while the page fades */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
+
 
 
 
