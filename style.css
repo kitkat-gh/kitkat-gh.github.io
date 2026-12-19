@@ -21,7 +21,9 @@
   --accent:#eaa722; --accent-glow:rgba(207,111,112,.24); --accent-line:rgba(207,111,112,.55);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth; scroll-padding-top:6rem; background:var(--bg)}
+/* overflow-y:scroll always reserves the scrollbar space, so short and long pages
+   line up exactly (otherwise pages without a scrollbar sit slightly to the right) */
+html{scroll-behavior:smooth; scroll-padding-top:6rem; background:var(--bg); overflow-y:scroll}
 body{
   margin:0; background:var(--bg); color:var(--ink);
   font:17px/1.7 "Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -35,7 +37,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-of
 /* ---------- floating pill nav ---------- */
 .nav-wrap{position:sticky; top:.9rem; z-index:20; padding:0 1rem; margin-top:.9rem}
 .nav{
-  position:relative; position:relative; position:relative; position:relative; max-width:46rem; margin:0 auto; display:flex; align-items:center; gap:.25rem;
+  position:relative; position:relative; position:relative; position:relative; position:relative; max-width:46rem; margin:0 auto; display:flex; align-items:center; gap:.25rem;
   padding:.4rem .5rem; justify-content:center; width:max-content; max-width:100%; background:var(--nav-bg);
   backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
   border:1px solid var(--line); border-radius:999px;
@@ -141,6 +143,8 @@ h1 .wordmark{display:block; height:clamp(4.5rem,13vw,7.5rem); width:auto; max-wi
 .card.game:hover img.art,.card.game:focus-visible img.art{transform:scale(1.04)}
 .card.game img.art{transition:transform .35s ease}
 .card.game:hover img.art,.card.game:focus-visible img.art{transform:scale(1.04)}
+.card.game img.art{transition:transform .35s ease}
+.card.game:hover img.art,.card.game:focus-visible img.art{transform:scale(1.04)}
 .card.game h3{
   position:absolute; left:0; right:0; bottom:0; margin:0; padding:2rem 1rem .9rem; font-size:1.15rem;
   background:linear-gradient(transparent,rgba(0,0,0,.7));
@@ -155,7 +159,7 @@ h1 .wordmark{display:block; height:clamp(4.5rem,13vw,7.5rem); width:auto; max-wi
 .doc h1,.doc .updated{text-align:center; max-width:none}
 .updated{color:var(--muted); font-size:.95rem}
 
-footer{max-width:62rem; margin:5rem auto 0; padding:2rem 1.5rem 3rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; text-align:center}
+footer{width:min(59rem, calc(100% - 3rem)); margin:5rem auto 0; padding:2rem 0 3rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; text-align:center}
 
 @media (max-width:700px){
   .card.feature,.card.half{grid-column:1/-1; grid-row:auto}
@@ -172,6 +176,7 @@ footer{max-width:62rem; margin:5rem auto 0; padding:2rem 1.5rem 3rem; border-top
 @view-transition{navigation:auto}
 .nav-wrap{view-transition-name:site-nav}   /* keeps the top bar steady while the page fades */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
+
 
 
 
